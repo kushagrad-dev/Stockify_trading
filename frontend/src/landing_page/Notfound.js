@@ -1,22 +1,25 @@
-import React from 'react';
+import React, { useEffect, useRef } from "react";
 
-function Notfound() {
-    return (
-        <div className="container py-5">
-            <div className="row text-center justify-content-center pt-5 mt-5">
-                <div className="col-12">
-                    
+export default function Notfound() {
+  const heading = useRef(null);
 
-                    <h1 className="mt-4 mb-4">Page Not Found</h1>
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = "Page not found | Stockify";
+    heading.current.focus();
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
 
-                    <p className="mb-4 fs-5">
-                        Error 404: Sorry, the page you're looking for doesn't exist.
-                    </p>
-
-                </div>
-            </div>
-        </div>
-    );
+  return (
+    <main className="container py-5 mt-5 text-center" aria-labelledby="missing-title">
+      <p className="mt-5 text-secondary">Error 404</p>
+      <h1 id="missing-title" ref={heading} tabIndex={-1}>
+        Page not found
+      </h1>
+      <p>The link may be outdated. Check the address or return to the homepage.</p>
+      <a className="btn btn-primary" href="/">Return to homepage</a>
+    </main>
+  );
 }
-
-export default Notfound;
